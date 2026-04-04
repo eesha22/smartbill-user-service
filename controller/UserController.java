@@ -10,6 +10,8 @@ import com.smartbill.user_service.model.User;
 
 import com.smartbill.user_service.service.UserService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,7 +27,7 @@ public class UserController {
 
   //Create user	POST
   @PostMapping("/users")
-  public User saveUser(@RequestBody User user){
+  public User saveUser(@Valid @RequestBody User user){
     return userService.createUser(user);
   }
   
@@ -43,7 +45,7 @@ public class UserController {
   
   //Update user	PUT
   @PutMapping("/users/{id}")
-  public User updateUser(@RequestBody User user, @PathVariable("id") Long userId){
+  public User updateUser(@RequestBody User user,@PathVariable("id") Long userId){
     return userService.updateUser(user,userId);
   }
 
