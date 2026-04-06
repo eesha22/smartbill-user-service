@@ -1,6 +1,8 @@
 package com.smartbill.user_service.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -27,33 +29,33 @@ public class UserController {
 
   //Create user	POST
   @PostMapping("/users")
-  public User saveUser(@Valid @RequestBody User user){
-    return userService.createUser(user);
+  public ResponseEntity<User> saveUser(@Valid @RequestBody User user){
+    return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(user));
   }
   
   //Get all users	GET
   @GetMapping("/users")
-  public List<User> fetchUserList(){
-      return userService.fetchUserList();
+  public ResponseEntity<List<User>> fetchUserList(){
+      return ResponseEntity.ok(userService.fetchUserList());
   }
   
   //Get by id	GET	
   @GetMapping("/users/{id}")
-  public User getUserById(@PathVariable("id") Long userId) {
-      return userService.getUserById(userId);
+  public ResponseEntity<User> getUserById(@PathVariable("id") Long userId) {
+      return ResponseEntity.ok(userService.getUserById(userId));
   }
   
   //Update user	PUT
   @PutMapping("/users/{id}")
-  public User updateUser(@RequestBody User user,@PathVariable("id") Long userId){
-    return userService.updateUser(user,userId);
+  public ResponseEntity<User> updateUser(@RequestBody User user,@PathVariable("id") Long userId){
+    return ResponseEntity.ok(userService.updateUser(user,userId));
   }
 
   //Delete user	DELETE
   @DeleteMapping("/users/{id}")
-  public String deleteUserById(@PathVariable("id") Long userId){
+  public ResponseEntity<String> deleteUserById(@PathVariable("id") Long userId){
     userService.deleteUserById( userId);
-    return "successfully deleted";
+    return ResponseEntity.ok("successfully deleted");
   }
   
 }

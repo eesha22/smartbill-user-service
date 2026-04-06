@@ -3,6 +3,7 @@ package com.smartbill.user_service.service;
 import java.util.List;
 import java.util.Objects;
 
+import com.smartbill.user_service.exception.ResourceNotFoundException;
 import com.smartbill.user_service.model.User;
 import com.smartbill.user_service.repository.UserRepository;
 
@@ -28,13 +29,13 @@ public class UserService {
     // Get User By Id
     public User getUserById(Long userId){
       return userRepository.findById(userId)
-      .orElseThrow(()-> new RuntimeException ("User not found having ID "+ userId));
+      .orElseThrow(()-> new ResourceNotFoundException ("User not found having ID "+ userId));
     }
     
     // Update operation
     public User updateUser(User user, Long userId){
       User userDB = userRepository.findById(userId)
-      .orElseThrow(()-> new RuntimeException ("User not found having ID "+ userId));
+      .orElseThrow(()-> new ResourceNotFoundException ("User not found having ID "+ userId));
 
       if(Objects.nonNull(user.getName()) 
         && !"".equalsIgnoreCase(user.getName())){
